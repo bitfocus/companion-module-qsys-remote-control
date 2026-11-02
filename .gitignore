@@ -1,15 +1,12 @@
 node_modules/
+package-lock.json
 /pkg
-/pkg.tgz
-.DS_Store
+/*.tgz
 DEBUG-*
+/.yarn
+
+# Module extras
+.DS_Store
 .vscode/
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
-qsys-remote-control-*.tgz
-*.zip
 coverage/
+*.zip

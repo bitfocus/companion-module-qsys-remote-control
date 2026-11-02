@@ -195,6 +195,32 @@ export function textToNumberOptions(_context, props) {
 	return result
 }
 
+/** Config fields converted from a text input to a number field */
+export const numberConfigFields = ['port', 'portSecondary']
+const DEFAULT_PORT = 1710
+
+export function portsToNumbers(_context, props) {
+	const result = {
+		updatedActions: [],
+		updatedConfig: null,
+		updatedFeedbacks: [],
+	}
+	if (!props.config) return result
+
+	const config = { ...props.config }
+	let changed = false
+	for (const key of numberConfigFields) {
+		if (typeof config[key] === 'number') continue
+		// A blank or invalid port could not have connected, so it takes the QRC default
+		const port = Number(String(config[key] ?? '').trim() || NaN)
+		config[key] = Number.isInteger(port) && port >= 1 && port <= 65535 ? port : DEFAULT_PORT
+		changed = true
+	}
+	if (changed) result.updatedConfig = config
+
+	return result
+}
+
 function makePasswordSecret(_context, props) {
 	const result = {
 		updatedActions: [],
@@ -243,4 +269,5 @@ export default [
 	makePasswordSecret,
 	fixOptionTypes,
 	textToNumberOptions,
+	portsToNumbers,
 ]

@@ -5,6 +5,7 @@ import {
 	loopPlayerStartSeek,
 	relativeControlSet,
 	textToNumberOptions,
+	portsToNumbers,
 } from './upgrades.js'
 
 function upgrade(script, { actions = [], feedbacks = [] }) {
@@ -157,5 +158,26 @@ describe('textToNumberOptions', () => {
 		const result = upgrade(textToNumberOptions, { actions: [set, start] })
 
 		expect(result.updatedActions).toEqual([])
+	})
+})
+
+describe('portsToNumbers', () => {
+	const run = (config) => portsToNumbers({ currentConfig: {} }, { config, secrets: null, actions: [], feedbacks: [] })
+
+	it('turns ports saved as text into numbers', () => {
+		const result = run({ host: 'core.local', port: '1710', portSecondary: ' 1711 ' })
+
+		expect(result.updatedConfig).toMatchObject({ host: 'core.local', port: 1710, portSecondary: 1711 })
+	})
+
+	it('gives a blank or invalid port the QRC default', () => {
+		const result = run({ port: '', portSecondary: '70000' })
+
+		expect(result.updatedConfig).toMatchObject({ port: 1710, portSecondary: 1710 })
+	})
+
+	it('leaves numbers, and a missing config, alone', () => {
+		expect(run({ port: 1710, portSecondary: 1711 }).updatedConfig).toBeNull()
+		expect(run(null).updatedConfig).toBeNull()
 	})
 })

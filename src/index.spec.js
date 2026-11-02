@@ -4,6 +4,7 @@ import QsysRemoteControl from './index.js'
 import { UpdateCompositeElements } from './composites.js'
 import { configFields } from './config.js'
 import {
+	numberConfigFields,
 	checkboxActionOptions,
 	numberActionOptions,
 	numberFeedbackOptions,
@@ -113,7 +114,7 @@ beforeEach(() => {
 	vi.useFakeTimers()
 	self = new QsysRemoteControl({})
 	self.id = 'test-group'
-	self.config = { ...self.config, host: 'core.local', port: '1710' }
+	self.config = { ...self.config, host: 'core.local', port: 1710 }
 	self.secrets = { pass: '' }
 })
 
@@ -462,6 +463,15 @@ describe('option definitions', () => {
 			const ids = def.options.map((option) => option.id)
 			expect(def.optionsToMonitorForSubscribe?.length, id).toBeGreaterThan(0)
 			for (const key of def.optionsToMonitorForSubscribe) expect(ids, `${id} monitors ${key}`).toContain(key)
+		}
+	})
+
+	it('define each config field portsToNumbers converts as a port number', () => {
+		for (const key of numberConfigFields) {
+			expect(
+				configFields.find((field) => field.id === key),
+				key,
+			).toMatchObject({ type: 'number', min: 1, max: 65535, default: 1710, asInteger: true })
 		}
 	})
 

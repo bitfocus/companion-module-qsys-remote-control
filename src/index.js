@@ -46,11 +46,11 @@ export default class QsysRemoteControl extends InstanceBase {
 	#queue = new PQueue({ concurrency: 1 })
 	config = {
 		host: '',
-		port: '1710',
+		port: 1710,
 		redundant: false,
 		verbose: false,
 		hostSecondary: '',
-		portSecondary: '1710',
+		portSecondary: 1710,
 		user: '',
 		variables: '',
 		poll_interval: 1000,
@@ -200,7 +200,7 @@ export default class QsysRemoteControl extends InstanceBase {
 	/**
 	 * Initialise TCP Socket
 	 * @param {string} host Qsys host to connect to
-	 * @param {string} port Port to connect on
+	 * @param {number} port Port to connect on
 	 * @param {boolean} secondary True if connecting to secondary core
 	 * @access private
 	 */

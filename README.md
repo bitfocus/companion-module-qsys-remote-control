@@ -207,3 +207,11 @@ Reference available here: https://q-syshelp.qsc.com/#External_Control_APIs/QRC/Q
 - Chore: Option definitions match their field types: no `regex` on number fields, `min` and `max` on every number field, and labels on static text
 - Chore: Move the message queue and abort controller into the module class
 - Chore: Tests for option definitions, upgrade scripts, composite elements and connection handling
+
+**V4.0.2**
+
+- Improvement: port config field is a number
+- Fix: Record ramp, min and max options during record action
+- Chore: move source to src/ folder
+- Chore: update workflows
+- Chore: update config files

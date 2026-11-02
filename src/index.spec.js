@@ -624,6 +624,38 @@ describe('actions', () => {
 		surfaceId: undefined,
 	})
 
+	// Ramp, Minimum and Maximum became number fields in v4, so blanks would show as invalid
+	it('record Control.Set with the number fields at their defaults', () => {
+		const recordAction = vi.spyOn(self, 'recordAction')
+		addControls(self, 'Gain')
+		self.handleStartStopRecordActions(true)
+
+		self.updateControl({ Name: 'Gain', Value: -6, Position: 0.7, String: '-6.0dB' })
+
+		expect(recordAction).toHaveBeenLastCalledWith(
+			{
+				actionId: 'control_set',
+				options: {
+					name: 'Gain',
+					value: '-6',
+					min: Number.MIN_SAFE_INTEGER,
+					max: Number.MAX_SAFE_INTEGER,
+					ramp: 0,
+					relative: false,
+					type: 'number',
+				},
+			},
+			'Set:Gain',
+		)
+		const { actions } = definitions()
+		const field = (key) => actions.control_set.options.find((option) => option.id === key)
+		expect(['min', 'max', 'ramp'].map((key) => field(key).default)).toEqual([
+			Number.MIN_SAFE_INTEGER,
+			Number.MAX_SAFE_INTEGER,
+			0,
+		])
+	})
+
 	it('learn only the options they learned', async () => {
 		const { actions } = definitions()
 		addControls(self, 'Gain')

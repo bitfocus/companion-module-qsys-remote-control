@@ -2059,9 +2059,10 @@ export default class QsysRemoteControl extends InstanceBase {
 				options: {
 					name: update.Name,
 					value: control.value?.toString() ?? '',
-					min: '',
-					max: '',
-					ramp: '',
+					// The number fields' defaults: no limit, and no ramp
+					min: Number.MIN_SAFE_INTEGER,
+					max: Number.MAX_SAFE_INTEGER,
+					ramp: 0,
 					relative: false,
 					type: type,
 				},

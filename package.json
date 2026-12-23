@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@companion-module/base": "~2.2.2",
 		"companion-module-utils": "^0.6.1",
-		"es-toolkit": "^1.53.0",
+		"es-toolkit": "^1.53.1",
 		"p-queue": "~10.0.0"
 	},
 	"devDependencies": {
